@@ -89,30 +89,32 @@ GS2: Link Interactive neural data plots together
 A: The neuron data is complete
 ## Theoretical Model
 
-**Equation:**  
 
-Forward Model and Lead Field Matrix
 
 Electromagnetic source imaging assumes a linear forward model that links brain source activity to sensor measurements. In mathematical form, one can write the forward model as:
 
 $$\mathbf{y}(t) = \mathbf{L}\ \mathbf{j}(t) + \mathbf{n}(t) \,,$$
 
+where $\mathbf{y}(t)$ is the vector of measured signals at the sensors (EEG electrodes or MEG magnetometers) at 
+time t, $\mathbf{j}(t)$ is the vector of source currents (dipole moments) at each brain location (voxel or source grid point), 
+and $\mathbf{L}$ is the lead field matrix (also called the gain matrix) that encodes the contribution of each unit source 
+to each sensor .$\mathbf{n}(t) $represents measurement noise
+
 Reconstructing brain activity at each voxel from sensor data requires solving the inverse problem, which is ill-posed (infinitely many source distributions can explain the same sensor measurements). To obtain a unique solution, additional constraints or priors are imposed, yielding an inverse model (a method to estimate source currents $\hat{\mathbf{j}}$ from $\mathbf{y}$ In practice, one defines an inverse operator (often denoted $\mathbf{W}$ or $\mathbf{M}$) such that:
 
-$$ \hat{\mathbf{j}}(t) = \mathbf{W}\ \mathbf{y}(t) \,,$$
+$$ \hat{\mathbf{j}}(t) = \mathbf{M}\ \mathbf{y}(t) \,,$$
 Minimum-Norm Estimation (Linear Inverse Solution)
 
-Minimum-norm estimation assumes that out of all source configurations that explain the data, the one with the smallest overall power (L2-norm of \mathbf{j}) is preferred. In a Bayesian interpretation, one assumes a Gaussian prior on source amplitudes favoring smaller values, and Gaussian sensor noise ￼. The result is a regularized linear inverse operator \mathbf{M} (of size [#sources × #sensors]) that can be expressed as:
+Minimum-norm estimation assumes that out of all source configurations that explain the data, the one with the smallest 
+overall power $(L2-norm of \mathbf{j})$ is preferred. In a Bayesian interpretation, 
+one assumes a Gaussian prior on source amplitudes favoring smaller values, and Gaussian sensor noise. 
+The result is a regularized linear inverse operator $\mathbf{M}$ (of size [#sources × #sensors]) that can be expressed as:
 
 $$\mathbf{M} = \mathbf{R}\ \mathbf{L}^T \big(\mathbf{L}\ \mathbf{R}\,\mathbf{L}^T + \lambda^2 \mathbf{C}\big)^{-1} \,,$$
 
 where $\mathbf{L}$ is the lead field, $\mathbf{C}$ is the noise covariance matrix, $\mathbf{R}$
 is the source covariance (source prior) matrix, and $\lambda$ is a regularization hyperparameter 
-controlling the trade-off between fidelity to the data and the norm of the sources . 
-This formula is a generalized Tikhonov regularized inverse (or equivalently a MAP estimator for a
-Gaussian prior). Multiplying the sensor data by this matrix yields the estimated source strengths: 
-$\hat{\mathbf{j}}(t) = \mathbf{M}\,\mathbf{x}(t)$, where$ \mathbf{x}(t) $is the vector of measured 
-MEG/EEG data at time t.
+controlling the trade-off between fidelity to the data and the norm of the sources .
 
 # Requirements
 
@@ -129,22 +131,18 @@ https://github.com/liang-bo96/Eelbrain/issues/10
 ## Nonfunctional Requirements
 NFR1: The generated data visualizations should not only accurately represent
 the underlying data but also adhere to the standards of scientific rigor,
-including clarity, reproducibility, and interpretability. They must ef-
-fectively convey key patterns, relationships, and trends in a manner
-that facilitates meaningful analysis and supports evidence-based con-
-clusions.
+including clarity, reproducibility, and interpretability. They must effectively 
+convey key patterns, relationships, and trends in a manner
+that facilitates meaningful analysis and supports evidence-based conclusions.
 
-NFR2: Users with knowledge of neuro science and computer science, as de-
-scribed in Section 3.2, should be able to successfully use the software
-with minimal training. The interface and functionality are designed to
-align with the interdisciplinary skill sets of such users, enabling them
-to efficiently perform data analysis and visualization tasks without the
-need for extensive onboarding or technical assistance.
+NFR2: Users with knowledge of neuro science and computer science,
+should be able to successfully use the software
+with minimal training.
 
 NFR3: The effort required to make any of the likely changes listed for Live
 Neuro should be less than 20% of the original development time.
 
-NFR4: LiveNeuro shall run on Linus Windows 10+ and MacOS operating
+NFR4: LiveNeuro shall run on Linux Windows 10+ and MacOS operating
 system
 # Likely Changes
 The interactive method(mouse clicking, dragging, zooming etc.) may
