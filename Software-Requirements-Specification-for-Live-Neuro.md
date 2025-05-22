@@ -102,7 +102,7 @@ to each sensor .$\mathbf{n}(t) $represents measurement noise
 
 Reconstructing brain activity at each voxel from sensor data requires solving the inverse problem, which is ill-posed (infinitely many source distributions can explain the same sensor measurements). To obtain a unique solution, additional constraints or priors are imposed, yielding an inverse model (a method to estimate source currents $\hat{\mathbf{j}}$ from $\mathbf{y}$ In practice, one defines an inverse operator (often denoted $\mathbf{W}$ or $\mathbf{M}$) such that:
 
-$$ \hat{\mathbf{j}}(t) = \mathbf{M}\ \mathbf{y}(t) \,,$$
+$$ \hat{\mathbf{j}}(t) = \mathbf{M}\ \mathbf{y}(t) \ $$
 Minimum-Norm Estimation (Linear Inverse Solution)
 
 Minimum-norm estimation assumes that out of all source configurations that explain the data, the one with the smallest 
