@@ -36,6 +36,8 @@ itself (Live Neuro). Arrows are used to show the data flow
 <p align="center">
     <img src="SRS1.png" alt="Live Neuro">
 </p>
+<p align="center">Figure 1 : System Context</p>
+
 • User Responsibilities:
 
 – Provide the input data to the system, ensuring no errors in the
@@ -79,6 +81,7 @@ intensity of neuronal activity
 <p align="center">
     <img src="SRS2.png" alt="Live Neuro" width="350">
 </p>
+<p align="center">Figure 2: Current Dipoles placed on the scalp</p>
 
 ### Goal Statements
 Given the Neuro Data, the goal statements are:
