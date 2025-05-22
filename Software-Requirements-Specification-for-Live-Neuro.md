@@ -100,13 +100,16 @@ time t, $\mathbf{j}(t)$ is the vector of source currents (dipole moments) at eac
 and $\mathbf{L}$ is the lead field matrix (also called the gain matrix) that encodes the contribution of each unit source 
 to each sensor .$\mathbf{n}(t) $represents measurement noise
 
-Reconstructing brain activity at each voxel from sensor data requires solving the inverse problem, which is ill-posed (infinitely many source distributions can explain the same sensor measurements). To obtain a unique solution, additional constraints or priors are imposed, yielding an inverse model (a method to estimate source currents $\hat{\mathbf{j}}$ from $\mathbf{y}$ In practice, one defines an inverse operator (often denoted $\mathbf{W}$ or $\mathbf{M}$) such that:
+Reconstructing brain activity at each voxel from sensor data requires solving the inverse problem, which is ill-posed
+(infinitely many source distributions can explain the same sensor measurements). To obtain a unique solution, additional
+constraints or priors are imposed, yielding an inverse model (a method to estimate source currents 
+$\hat{\mathbf{j}}$ from $\mathbf{y}$ In practice, one defines an inverse operator (often denoted $\mathbf{W}$ or $\mathbf{M}$) such that:
 
-$$ \hat{\mathbf{j}}(t) = \mathbf{M}\ \mathbf{y}(t) \ $$
+   $$ \hat{\mathbf{j}}(t) = \mathbf{M}\ \mathbf{y}(t) \ $$
+
 Minimum-Norm Estimation (Linear Inverse Solution)
 
-Minimum-norm estimation assumes that out of all source configurations that explain the data, the one with the smallest 
-overall power $(L2-norm of \mathbf{j})$ is preferred. In a Bayesian interpretation, 
+Minimum-norm estimation assumes that out of all source configurations that explain the data,  In a Bayesian interpretation, 
 one assumes a Gaussian prior on source amplitudes favoring smaller values, and Gaussian sensor noise. 
 The result is a regularized linear inverse operator $\mathbf{M}$ (of size [#sources × #sensors]) that can be expressed as:
 
